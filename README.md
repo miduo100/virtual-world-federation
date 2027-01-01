@@ -8,6 +8,8 @@ You run a tea garden on your server. A friend runs an art gallery on another. Vi
 
 To move from the garden gate to the pond, use **Local Teleport**. Opening an interactive work hosted on the same site also stays local. Use the steps below when the destination runs its own Genesis installation.
 
+**[Install Genesis](./INSTALL.md)** This repository includes the complete Genesis core, which you can run on your own computer or server. To try cross-world travel, each host can use this code to set up a world with its own database.
+
 ## Check both sites
 
 This walkthrough assumes each site works independently and opens its main 3D world at the root URL. Replace the example domains with your own. **Connecting worlds requires a subscription.** See the [Genesis license](https://github.com/miduo100/3d-virtual-world/blob/master/LICENSE).

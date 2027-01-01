@@ -1,0 +1,51 @@
+name: Sync Genesis program
+
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-world.yml
+      - .github/sync_world.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: genesis-sync-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.repository_owner == 'miduo100' &&
+      github.ref == 'refs/heads/main' &&
+      vars.GENESIS_SYNC_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Compare the installed program with the public master
+        id: plan
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: python3 -I -B .github/sync_world.py
+      - name: Fast-forward this topic only
+        if: steps.plan.outputs.commit != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.plan.outputs.commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse "$COMMIT^")" = "$GITHUB_SHA"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
+          echo "::add-mask::$auth"
+          git -c http.followRedirects=false -c "http.https://github.com/.extraheader=Authorization: Basic $auth" \
+            push "https://github.com/$GITHUB_REPOSITORY.git" "$COMMIT:refs/heads/main"
