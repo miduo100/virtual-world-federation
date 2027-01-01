@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="350" viewBox="0 0 1080 350">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#132a40"/><stop offset="1" stop-color="#163b4a"/>
+    </linearGradient>
+    <linearGradient id="arch" x2="1" y2="0">
+      <stop stop-color="#76e2c7"/><stop offset="1" stop-color="#fac997"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="350" rx="18" fill="url(#bg)"/>
+  <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M373 152Q540 9 707 152l-29-2m29 2-8-27M707 194Q540 316 373 194l25 1m-25-1 11 23" stroke="url(#arch)" stroke-dasharray="9 10"/>
+    <path d="M353 219V132a32 32 0 0 1 64 0v87" stroke="#93f8d4"/>
+    <path d="M664 219V132a32 32 0 0 1 64 0v87" stroke="#ffd39d"/>
+  </g>
+  <ellipse cx="240" cy="229" rx="190" ry="25" fill="#477974"/>
+  <ellipse cx="240" cy="222" rx="190" ry="25" fill="#8bc2a2"/>
+  <ellipse cx="844" cy="229" rx="190" ry="25" fill="#ac7968"/>
+  <ellipse cx="844" cy="222" rx="190" ry="25" fill="#f0bf89"/>
+  <path d="M122 219Q145 123 134 106M130 165l-32-44" fill="none" stroke="#845f49" stroke-width="11"/>
+  <g fill="#f89e91">
+    <circle cx="100" cy="102" r="42"/><circle cx="140" cy="89" r="51"/><circle cx="162" cy="114" r="37"/>
+  </g>
+  <g stroke="#7c493c" stroke-width="7" fill="#fde2ad">
+    <path d="M190 156H315V219H190Z"/><path d="M208 156V218M252 156V218M298 156V218"/>
+  </g>
+  <path d="M155 135Q214 138 253 91 285 135 350 135L311 158H191Z" fill="#294456" stroke="#97d9ba" stroke-width="4"/>
+  <ellipse cx="238" cy="232" rx="73" ry="9" fill="#3f8f99"/>
+  <path d="M746 214V129L865 74 984 129V214Z" fill="#fff1d0"/>
+  <path d="M726 132 865 61 1004 132ZM741 204H989V218H741Z" fill="#d98167"/>
+  <path d="M765 143H965M765 197H965" stroke="#334e5a" stroke-width="7"/>
+  <path d="M780 146V195M823 146V195M907 146V195M950 146V195" stroke="#608091" stroke-width="18"/>
+  <path d="M849 197V161a16 16 0 0 1 32 0v36Z" fill="#1b344c"/>
+  <circle cx="865" cy="106" r="14" fill="#f1c484"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" font-weight="600">
+    <text x="240" y="304" font-size="25" fill="#bef2db">garden.example.org</text>
+    <text x="844" y="304" font-size="25" fill="#ffdbad">gallery.example.org</text>
+    <text x="540" y="183" font-size="28" fill="#f5fbfa">A ⇄ B</text>
+  </g>
+</svg>
